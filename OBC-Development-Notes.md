@@ -49,5 +49,16 @@ If apply_u_OBCs == T,
 
 call apply_velocity_OBCs based on current state (using Flather, radiation, oblique of legacy options)
 
-Update transports on OBC segments using updated ubt, uhbt from apply_velocity_OBCs
-      
+> Update transports on OBC locations using updated ubt, uhbt from apply_velocity_OBCs
+
+
+**Proposed Changes for Segments**
+
+Before the btstep loop, no need to call set_up_BT_OBC, segment data including BT velocities and transports
+have already been updated from a previous call to update_OBC_segment_data from MOM_dynamic_split_RK2:step_MOM_dyn_split_RK2.  
+
+New subroutine apply_velocity_OBC_segments with the same arguments as apply_velocity_OBCs, but without BT_OBC.
+
+Use OBC%OBC_segment_number(:) arrays to store auxiliary data (Cg_u,H_u,...)
+
+************
