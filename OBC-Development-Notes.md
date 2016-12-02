@@ -1,8 +1,7 @@
 This page is a placeholder for documention on the rapidly evolving MOM6 open boundary routines
 
-**1/1/2016**
 
-In the process of implementing segments with external data. The initial implementation in CCS1 will use the FLATHER option which relaxes SSH and BT normal transports. External data are needed for these two fields. Full-column velocity profiles are provided by the output from [brushcutter](https://github.com/raphaeldussin/brushcutter). External fields associated with segment (n) are stored in
+The initial implementation in CCS1 will use the FLATHER option which relaxes SSH and BT normal transports. External data are needed for these two fields. Full-column velocity profiles are provided by the output from [brushcutter](https://github.com/raphaeldussin/brushcutter). External fields associated with segment (n) are stored in
 
 > OBC%OBC_segment_number(n)%field(:)
 
