@@ -62,3 +62,11 @@ New subroutine apply_velocity_OBC_segments with the same arguments as apply_velo
 Use OBC%OBC_segment_number(:) arrays to store auxiliary data (Cg_u,H_u,...)
 
 ************
+
+**Options we need to support**
+
+* OBC segments with no external values needed of any kind (pure radiation or gradient, could try circle_obcs this way - answers would change).
+* OBC segments with values in user file (DOME, Supercritical, Tidal_bay).
+* OBC segments with external values from strings in MOM_input (circle_obcs).
+* OBC segments with values from external file (CCS1). Note that these could be initialization only or needing to be updated. How do we set that switch?
+* OBC segments with external values plus tides.
